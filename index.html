@@ -46,10 +46,23 @@
     .heading { margin-top: 32px; padding-bottom: 7px; border-bottom: 1px solid #d6dbe0 }
     .heading a { font-size: 14px }
     h2 { font-size: 22px; font-weight: 600 }
+    .highlights { margin: 17px 0 0; list-style: none; padding: 0; font-size: 15px }
+    .highlights li {
+      display: grid;
+      grid-template-columns: 7em minmax(0,1fr) auto;
+      gap: 2px 18px;
+      align-items: baseline;
+      break-inside: avoid;
+    }
+    html[lang="en"] .highlights li { grid-template-columns: 14em minmax(0,1fr) auto }
+    .highlights li + li { margin-top: 11px }
+    .highlights p { text-wrap: pretty }
+    .highlights a { white-space: nowrap; text-align: right; font-size: 14px; min-width: 6em }
     .year { display: grid; grid-template-columns: 68px minmax(0,1fr); margin-top: 23px }
     .year + .year { margin-top: 29px }
     h3 { color: #4b5057; font-size: 17px; font-weight: 600; line-height: 1.38 }
     article { font-size: 15px; line-height: 1.5 }
+    article:target { border-left: 2px solid #155c9b; margin-left: -12px; padding-left: 10px }
     article + article { margin-top: 20px }
     .title { font-size: 16.5px; font-weight: 600; line-height: 1.38; text-wrap: balance }
     .authors { margin-block: 3px 1px; text-wrap: pretty }
@@ -59,6 +72,11 @@
     .venue abbr { display: none; text-decoration: none; font-style: italic }
     .venue a { display: inline-block; margin-left: .75em; font-style: normal; font-size: 14px }
     .note { font-size: 14px; margin: 24px 0 0 68px; color: #535860 }
+    @media (max-width: 820px) {
+      .highlights li, html[lang="en"] .highlights li { grid-template-columns: 1fr auto; column-gap: 10px }
+      .highlights p { grid-column: 1 / -1; grid-row: 2; text-wrap: balance }
+      .highlights a { min-width: 0 }
+    }
     @media (max-width: 640px) {
       body { padding: 26px 20px 34px; font-size: 15px }
       header {
@@ -73,6 +91,9 @@
       .contact { font-size: 14px; gap: 0 14px }
       .heading { margin-top: 23px }
       h2 { font-size: 20px }
+      .highlights { margin-top: 13px; font-size: 14px }
+      .highlights strong { font-size: 15px }
+      .highlights a { font-size: 13px }
       .year, .year + .year { display: block; margin-top: 17px }
       h3 { font-size: 16px; margin-bottom: 9px }
       article { font-size: 14px }
@@ -120,9 +141,37 @@
         <a href="https://scholar.google.com/citations?user=BrAA3zUAAAAJ">Google Scholar</a>
       </p>
     </header>
+    <section id="research" aria-labelledby="research-heading">
+      <div class="heading">
+        <h2 id="research-heading"><span class="zh">研究成果</span><span class="en" lang="en">Research Highlights</span></h2>
+      </div>
+      <ul class="highlights">
+        <li>
+          <strong class="zh">布局布线优化</strong>
+          <strong class="en" lang="en">Placement and routing</strong>
+          <p class="zh">在 ISPD 2018 基准测试中，EMaper 将电迁移违例数减少了 92.1%–100%。</p>
+          <p class="en" lang="en">On the ISPD 2018 benchmarks, EMaper reduced electromigration violations by 92.1% to 100%.</p>
+          <a href="#emaper" lang="en">DATE 2026</a>
+        </li>
+        <li>
+          <strong class="zh">电迁移建模</strong>
+          <strong class="en" lang="en">Electromigration modeling</strong>
+          <p class="zh">用紧凑模型预测多段互连的失效时间分布，并评估动态压降。</p>
+          <p class="en" lang="en">A compact model predicts time-to-failure distributions and dynamic IR drop in multisegment interconnects.</p>
+          <a href="#compact" lang="en">EDTM 2025</a>
+        </li>
+        <li>
+          <strong class="zh">振荡器设计</strong>
+          <strong class="en" lang="en">Oscillator design</strong>
+          <p class="zh">采用背栅偏置设计压控环形振荡器（VCRO）。</p>
+          <p class="en" lang="en">The voltage-controlled ring oscillator (VCRO) uses back-gate bias.</p>
+          <a href="#vcro" lang="en">ICSICT 2024</a>
+        </li>
+      </ul>
+    </section>
     <section id="publications" aria-labelledby="papers-heading">
       <div class="heading">
-        <h2 id="papers-heading"><span class="zh">发表论文</span><span class="en" lang="en">Publications</span></h2>
+        <h2 id="papers-heading"><span class="zh">学术论文</span><span class="en" lang="en">Publications</span></h2>
         <a download="Chenglin-Ye.bib" href="data:application/x-bibtex;charset=utf-8,%40inproceedings%7BYe2026Emaper%2C%0A%20%20author%20%3D%20%7BChenglin%20Ye%20and%20Yuze%20Lu%20and%20Yizhan%20Liu%20and%20Ligong%20Zhang%20and%20Jinghan%20Xu%20and%20Fei%20Liu%20and%20Yibo%20Lin%20and%20Zheng%20Zhou%20and%20Xiaoyan%20Liu%7D%2C%0A%20%20title%20%3D%20%7B%7BEMaper%3A%20Cross-level%20Electromigration%20Aware%20Placement%20and%20Routing%20EDA%20Workflow%20for%20Interconnects%20Hotspot%20Prediction%20and%20Mitigation%7D%7D%2C%0A%20%20booktitle%20%3D%20%7BDesign%2C%20Automation%20%5C%26%20Test%20in%20Europe%20Conference%20%28DATE%29%7D%2C%0A%20%20year%20%3D%20%7B2026%7D%2C%0A%20%20pages%20%3D%20%7B1--7%7D%2C%0A%20%20doi%20%3D%20%7B10.23919%2FDATE69613.2026.11539479%7D%0A%7D%0A%0A%40article%7BLiu2026Bonds%2C%0A%20%20author%20%3D%20%7BYizhan%20Liu%20and%20Wenrui%20Zhang%20and%20Chenglin%20Ye%20and%20Yuanzhao%20Hu%20and%20Xiaoyan%20Liu%7D%2C%0A%20%20title%20%3D%20%7B%7BComplementary%20Configuration%20of%20Asymmetric%20Pads%20for%20Enhanced%20Electromigration%20Reliability%20in%20Advanced%20Hybrid%20Bonds%7D%7D%2C%0A%20%20journal%20%3D%20%7BIEEE%20Electron%20Device%20Letters%7D%2C%0A%20%20year%20%3D%20%7B2026%7D%2C%0A%20%20doi%20%3D%20%7B10.1109%2FLED.2026.3767152%7D%0A%7D%0A%0A%40inproceedings%7BXiao2025Ctt%2C%0A%20%20author%20%3D%20%7BYi%20Xiao%20and%20Haozhang%20Yang%20and%20Jiaqi%20Li%20and%20Chenglin%20Ye%20and%20Nan%20Tang%20and%20YongJia%20Wang%20and%20Zheng%20Zhou%20and%20Xiaoyan%20Liu%20and%20Jinfeng%20Kang%20and%20Peng%20Huang%7D%2C%0A%20%20title%20%3D%20%7B%7BA%20Physics-Based%20Program-Retention%20Joint%20Model%20of%20Charge-Trap%20Transistor%7D%7D%2C%0A%20%20booktitle%20%3D%20%7BInternational%20Conference%20on%20Simulation%20of%20Semiconductor%20Processes%20and%20Devices%20%28SISPAD%29%7D%2C%0A%20%20year%20%3D%20%7B2025%7D%2C%0A%20%20pages%20%3D%20%7B1--4%7D%2C%0A%20%20doi%20%3D%20%7B10.1109%2FSISPAD66650.2025.11186318%7D%0A%7D%0A%0A%40inproceedings%7BLiu2025Irps%2C%0A%20%20author%20%3D%20%7BYizhan%20Liu%20and%20Chenglin%20Ye%20and%20Yuanzhao%20Hu%20and%20Shuhan%20Wang%20and%20Zheng%20Zhou%20and%20Xiaoyan%20Liu%7D%2C%0A%20%20title%20%3D%20%7B%7BOpposite%20Impact%20of%20Temperature%20Difference%20Direction%20on%20Electromigration%20Failure%20in%20N-type%20Versus%20P-type%20Metal%7D%7D%2C%0A%20%20booktitle%20%3D%20%7BIEEE%20International%20Reliability%20Physics%20Symposium%20%28IRPS%29%7D%2C%0A%20%20year%20%3D%20%7B2025%7D%2C%0A%20%20pages%20%3D%20%7B1--4%7D%2C%0A%20%20doi%20%3D%20%7B10.1109%2FIRPS48204.2025.10983411%7D%0A%7D%0A%0A%40inproceedings%7BYe2025Compact%2C%0A%20%20author%20%3D%20%7BChenglin%20Ye%20and%20Yizhan%20Liu%20and%20Zheng%20Zhou%20and%20Xiaoyan%20Liu%7D%2C%0A%20%20title%20%3D%20%7B%7BA%20Physics-Based%20Compact%20Model%20for%20Electromigration%20Failure%20Prediction%20and%20Dynamic%20IR-Drop%20Evaluation%7D%7D%2C%0A%20%20booktitle%20%3D%20%7B9th%20IEEE%20Electron%20Devices%20Technology%20%5C%26%20Manufacturing%20Conference%20%28EDTM%29%7D%2C%0A%20%20year%20%3D%20%7B2025%7D%2C%0A%20%20pages%20%3D%20%7B1--3%7D%2C%0A%20%20doi%20%3D%20%7B10.1109%2FEDTM61175.2025.11041369%7D%0A%7D%0A%0A%40inproceedings%7BYe2024Vcro%2C%0A%20%20author%20%3D%20%7BChenglin%20Ye%20and%20Zheng%20Zhou%20and%20Xiaoyan%20Liu%7D%2C%0A%20%20title%20%3D%20%7B%7BBack-Gate%20Bias%20Assisting%20VCRO%20Design%7D%7D%2C%0A%20%20booktitle%20%3D%20%7BIEEE%2017th%20International%20Conference%20on%20Solid-State%20%5C%26%20Integrated%20Circuit%20Technology%20%28ICSICT%29%7D%2C%0A%20%20year%20%3D%20%7B2024%7D%2C%0A%20%20pages%20%3D%20%7B1--3%7D%2C%0A%20%20doi%20%3D%20%7B10.1109%2FICSICT62049.2024.10831795%7D%0A%7D%0A"><span class="zh">全部 BibTeX</span><span class="en" lang="en">All BibTeX</span></a>
       </div>
       <section class="year" lang="en">
